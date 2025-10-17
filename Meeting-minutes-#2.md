@@ -1,1 +1,6 @@
---
+## Attendees 
+1. Aara Likun Vanatia
+2. Saachi Gupta
+3. Krupal Shah
+4. Qendrim Beka
+5. Ansh Patel
