@@ -1,11 +1,11 @@
 ## 16th Oct, 2025
 ## Attendees 
->    Aara Likun Vanatia
->    Saachi Gupta
->    Krupal Shah
->    Qendrim Beka
->    Ansh Patel
->    Hiritikk Kumar 
+1. Aara Likun Vanatia
+2. Saachi Gupta
+3. Krupal Shah
+4. Qendrim Beka
+5. Ansh Patel
+6. Hiritikk Kumar 
 ## Agenda
 * Discussion regarding figma and crc cards
 * Showing user stories tickets and inquiring if any changes needed.
