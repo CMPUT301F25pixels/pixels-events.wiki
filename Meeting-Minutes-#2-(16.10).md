@@ -15,4 +15,5 @@
 * Rename ToDo to User Stories
 * Add lable of halfway-checkpoint
 * Show sequence of actions in figma, connections between pages.
+* Figma will have description of pages as well.
 
