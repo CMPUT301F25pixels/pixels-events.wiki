@@ -16,4 +16,5 @@
 * Add lable of halfway-checkpoint
 * Show sequence of actions in figma, connections between pages.
 * Figma will have description of pages as well.
+* Suggestion: Add git conventions in the wiki so teammates can refer to it.
 
