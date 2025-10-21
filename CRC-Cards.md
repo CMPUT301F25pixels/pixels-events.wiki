@@ -1,4 +1,4 @@
-# CRC Cards - Event Lottery System Application
+# CRC Cards - Pixels
 
 ## Class: Entrant
 
@@ -31,6 +31,8 @@
 - Initiate lottery drawing
 - Send notifications to entrants
 - Cancel entrants
+- Export final entrant lists
+- Enable/disable geolocation requirements
 
 **Collaborators:**
 - Event
@@ -39,6 +41,7 @@
 - Notification
 - LotterySystem
 - Image
+- LocationService
 
 ---
 
@@ -92,6 +95,7 @@
 - Add entrants to waiting list
 - Remove entrants from waiting list
 - Provide total entrant count
+- Track geolocation of entrants (optional)
 - Enforce capacity limits (optional)
 - Provide entrants for lottery selection
 
@@ -99,6 +103,7 @@
 - Entrant
 - Event
 - LotterySystem
+- LocationService
 
 ---
 
@@ -110,10 +115,12 @@
 - Track event registration history
 - Track selection status for events
 - Delete profile data
+- Generate device-based identification
 
 **Collaborators:**
 - Entrant
 - Event
+- DeviceIdentifier
 
 ---
 
@@ -151,11 +158,13 @@
 
 **Responsibilities:**
 - Scan promotional QR codes
+- Retrieve event details from QR code
 - Navigate to event details page
 
 **Collaborators:**
 - QRCode
 - Event
+- Entrant
 
 ---
 
@@ -193,6 +202,21 @@
 
 ---
 
+## Class: LocationService
+
+**Responsibilities:**
+- Capture device geolocation
+- Store entrant join locations
+- Provide map visualization of entrant locations
+- Verify geolocation requirements
+
+**Collaborators:**
+- Entrant
+- WaitingList
+- Organizer
+
+---
+
 ## Class: NotificationLog
 
 **Responsibilities:**
@@ -205,6 +229,36 @@
 - Notification
 - Administrator
 - Organizer
+
+---
+
+## Class: DeviceIdentifier
+
+**Responsibilities:**
+- Generate unique device-based identification
+- Authenticate users without username/password
+- Link device to user profile
+
+**Collaborators:**
+- Profile
+- Entrant
+
+---
+
+## Class: InvitationManager
+
+**Responsibilities:**
+- Track invitation status (pending, accepted, declined)
+- Handle invitation acceptances
+- Handle invitation declines
+- Trigger replacement draws on decline
+- Manage invitation expiration
+
+**Collaborators:**
+- Entrant
+- Event
+- LotterySystem
+- Notification
 
 ---
 
@@ -309,4 +363,3 @@
 - FirebaseManager
 - NotificationLog
 - Administrator
-
