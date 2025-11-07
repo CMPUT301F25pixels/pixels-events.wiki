@@ -6,6 +6,7 @@
     Saachi Gupta
     Aara Likun Vanatia
     Hiritikk Kumar 
+    Krupal Shah
     
 ## Agenda
 - Talk about testing & UI
