@@ -11,7 +11,7 @@
 
     
 ## Agenda
-- Atleast have 10 user stories, both black box and white box
+- Atleast have 10 user stories, both black box and white box (for ex: joining the waiting list, adding an event)
 - Atleast have 14 user stories that are tested in general
 - Discuss what and how to do things going forward
 - Making notes of last leg run for things that needs to be finished.
