@@ -6,6 +6,7 @@
     Aara Likun Vanatia
     Hiritikk Kumar 
     Qendrim Beka
+    Krupal Shah
     
 ## Agenda
 - First meeting, get to know each other
