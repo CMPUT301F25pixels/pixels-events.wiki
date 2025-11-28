@@ -13,8 +13,10 @@
 ## Agenda
 - Atleast have 10 user stories, both black box and white box
 - Atleast have 14 user stories that are tested in general
-- Understand and make tickets for users
 - Discuss what and how to do things going forward
+- Making notes of last leg run for things that needs to be finished.
+- User should be able to opt out of notifications
+
 
 ## Minutes
 - Completed all User, Admin, and Organizer stories
