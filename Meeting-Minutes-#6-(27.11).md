@@ -16,6 +16,7 @@
 - Discuss what and how to do things going forward
 - Making notes of last leg run for things that needs to be finished.
 - User should be able to opt out of notifications
+- Demo: two diff screens: entrant and organiser, creating an event, entrant able to signup for an event.
 
 
 ## Minutes
