@@ -1,365 +1,228 @@
-# CRC Cards - Pixels
+# CRC Cards - Pixels (Updated)
 
 ## Class: Entrant
-
 **Responsibilities:**
-- Join waiting list for events
-- Leave waiting list for events
-- View available events
-- Accept or decline event invitations
-- Receive notifications
-- Manage notification preferences
-- View event registration history
+- Join waiting list for events via `EventFragment`
+- Leave waiting list for events via `EventFragment`
+- View available events on `DashboardActivity`
+- Accept or decline lottery invitations via `NotificationFragment`
+- Receive real-time notifications via `DashboardActivity`
+- View notification history in `NotificationFragment`
+- Manage profile and notification preferences in `ProfileFragment`
+- View event registration history in `RegistrationHistoryFragment`
 
 **Collaborators:**
 - Event
 - WaitingList
 - Profile
 - Notification
+- DatabaseHandler
 - QRCodeScanner
 
 ---
 
 ## Class: Organizer
-
 **Responsibilities:**
-- Create new events
-- Update event details
-- Set registration periods
-- View list of entrants
-- Manage waiting list capacity
-- Initiate lottery drawing
-- Send notifications to entrants
-- Cancel entrants
-- Export final entrant lists
-- Enable/disable geolocation requirements
+- Create new events via `CreateEventFragment`
+- Update event details via `CreateEventFragment` (Edit Mode)
+- View and manage waiting lists via `WaitingListFragment`
+- Initiate lottery drawing via `EventFragment`
+- Send custom notifications to entrants (All, Selected, Cancelled) via `OrganizerNotificationDialog`
+- Cancel entrants (remove from waitlist) via `WaitingListFragment`
+- Export final entrant lists via `WaitingListFragment`
+- View enrolled and cancelled participants
 
 **Collaborators:**
 - Event
 - WaitingList
-- QRCode
+- WaitlistUser
 - Notification
-- LotterySystem
-- Image
-- LocationService
+- DatabaseHandler
+- ImageConversion
 
 ---
 
 ## Class: Administrator
-
 **Responsibilities:**
-- Remove events
-- Remove profiles
-- Remove images
-- Browse all events
-- Browse all profiles
-- Browse all images
-- Remove organizers
-- Review notification logs
+- Remove events via `AdminEventFragment`
+- Remove profiles via `AdminProfileFragment`
+- Remove images via `AdminImageFragment`
+- Browse all events, profiles, and images
+- Review global notification logs via `AdminNotificationLogFragment`
+- Manage app data integrity
 
 **Collaborators:**
 - Event
 - Profile
-- Image
+- DatabaseHandler
+- Notification
 - Organizer
-- NotificationLog
 
 ---
 
 ## Class: Event
-
 **Responsibilities:**
-- Store event details (name, description, time, place)
+- Store event details (title, description, dates, location, capacity, fee)
 - Track registration period (start/end dates)
-- Maintain waiting list reference
-- Track selected entrants
-- Track enrolled entrants
-- Track cancelled entrants
-- Store event capacity
-- Store pricing information
-- Link to QR code
-- Link to event poster
+- Store organizer ID
+- Store reference to poster image (Base64)
+- Store QR code string
+- Store event geolocation requirements
 
 **Collaborators:**
 - Organizer
 - WaitingList
 - QRCode
-- Image
-- Entrant
+- DatabaseHandler
 
 ---
 
 ## Class: WaitingList
-
 **Responsibilities:**
-- Add entrants to waiting list
-- Remove entrants from waiting list
-- Provide total entrant count
-- Track geolocation of entrants (optional)
-- Enforce capacity limits (optional)
-- Provide entrants for lottery selection
+- Maintain list of `WaitlistUser` objects
+- Track event ID and max waitlist size
+- Execute lottery draw logic (`drawLottery`)
+- Randomly select entrants based on capacity
+- Update statuses of entrants (Waiting -> Selected)
+- Trigger win/loss notifications upon draw
 
 **Collaborators:**
-- Entrant
+- WaitlistUser
+- DatabaseHandler
+- Notification
 - Event
-- LotterySystem
-- LocationService
+
+---
+
+## Class: WaitlistUser
+**Responsibilities:**
+- Store User ID within a specific waitlist
+- Track lottery status (0: Waiting, 1: Selected, 2: Accepted, 3: Declined)
+- Update status in database
+
+**Collaborators:**
+- WaitingList
+- Profile
+- DatabaseHandler
 
 ---
 
 ## Class: Profile
-
 **Responsibilities:**
-- Store user information (name, email, phone)
-- Update user information
-- Track event registration history
-- Track selection status for events
-- Delete profile data
-- Generate device-based identification
+- Store user personal information (name, email, phone, gender)
+- Store notification preferences (`notify` list)
+- Store geolocation data (city, province)
+- Store user role (entrant/organizer/admin)
+- Store profile image (Base64)
 
 **Collaborators:**
 - Entrant
-- Event
-- DeviceIdentifier
+- DatabaseHandler
+- AuthManager
 
 ---
 
 ## Class: Notification
-
 **Responsibilities:**
-- Send lottery win notifications
-- Send lottery loss notifications
-- Send invitation notifications
-- Send general event notifications
-- Respect user notification preferences
-- Track notification delivery status
+- Model notification data (title, message, type, timestamp)
+- Track read/unread status
+- Store recipient and sender IDs
+- Define notification types (LOTTERY_WIN, LOTTERY_LOSS, ADMIN_DELETE, etc.)
 
 **Collaborators:**
 - Entrant
 - Organizer
-- NotificationLog
+- DatabaseHandler
+
+---
+
+## Class: DatabaseHandler
+**Responsibilities:**
+- Singleton repository for all Firestore operations
+- Manage `AccountData`, `EventData`, `WaitListData`, `NotificationLogs` collections
+- Handle real-time notification listeners
+- Execute CRUD operations for Events and Profiles
+- Handle atomic updates for waiting lists
+- Send and log notifications
+
+**Collaborators:**
+- FirebaseFirestore
+- Event
+- Profile
+- WaitingList
+- Notification
 
 ---
 
 ## Class: QRCode
-
 **Responsibilities:**
-- Generate unique QR codes for events
-- Link QR code to event details
-- Provide event information when scanned
+- Generate unique QR code strings for events
+- Encode event ID and organizer ID into Base64 strings
 
 **Collaborators:**
 - Event
-- QRCodeScanner
+- ImageConversion
 
 ---
 
-## Class: QRCodeScanner
-
+## Class: ScannerFragment (QRCodeScanner)
 **Responsibilities:**
-- Scan promotional QR codes
-- Retrieve event details from QR code
-- Navigate to event details page
+- Access device camera
+- Scan QR codes
+- Decode event information
+- Navigate user to `EventDetailedFragment` upon successful scan
 
 **Collaborators:**
 - QRCode
 - Event
-- Entrant
+- DatabaseHandler
 
 ---
 
-## Class: LotterySystem
-
+## Class: ImageConversion
 **Responsibilities:**
-- Randomly select specified number of entrants
-- Draw replacement entrants when needed
-- Track selection rounds
-- Notify selected entrants
-- Notify unselected entrants
-- Handle declined invitations
-
-**Collaborators:**
-- WaitingList
-- Event
-- Entrant
-- Notification
-
----
-
-## Class: Image
-
-**Responsibilities:**
-- Store event poster images
-- Upload images
-- Update images
-- Delete images
-- Validate image format and size
+- Convert Bitmap images to Base64 strings for storage
+- Convert Base64 strings to Bitmaps for display
+- Handle image resizing and compression
 
 **Collaborators:**
 - Event
-- Organizer
-- Administrator
+- Profile
 
 ---
 
-## Class: LocationService
-
+## Class: AuthManager
 **Responsibilities:**
-- Capture device geolocation
-- Store entrant join locations
-- Provide map visualization of entrant locations
-- Verify geolocation requirements
-
-**Collaborators:**
-- Entrant
-- WaitingList
-- Organizer
-
----
-
-## Class: NotificationLog
-
-**Responsibilities:**
-- Record all sent notifications
-- Track notification recipients
-- Track notification timestamps
-- Provide notification history for review
-
-**Collaborators:**
-- Notification
-- Administrator
-- Organizer
-
----
-
-## Class: DeviceIdentifier
-
-**Responsibilities:**
-- Generate unique device-based identification
-- Authenticate users without username/password
-- Link device to user profile
+- Wrapper for FirebaseAuth
+- Manage current user session
+- Handle sign-in and sign-out operations
+- Provide access to current user's Profile object
 
 **Collaborators:**
 - Profile
-- Entrant
+- DatabaseHandler
+- FirebaseAuth
 
 ---
 
-## Class: InvitationManager
-
+## Class: SavingData
 **Responsibilities:**
-- Track invitation status (pending, accepted, declined)
-- Handle invitation acceptances
-- Handle invitation declines
-- Trigger replacement draws on decline
-- Manage invitation expiration
+- Handle data export functionality
+- Format user lists (Waitlist/Enrolled) into CSV
+- Trigger system share sheet for exporting files
 
 **Collaborators:**
-- Entrant
-- Event
-- LotterySystem
-- Notification
-
----
-
-## Class: FirebaseManager
-
-**Responsibilities:**
-- Establish Firebase connection
-- Manage Firestore database instance
-- Handle authentication with Firebase
-- Manage real-time listeners
-- Handle connection errors and retries
-
-**Collaborators:**
-- EventRepository
-- ProfileRepository
-- ImageRepository
-- NotificationRepository
-
----
-
-## Class: EventRepository
-
-**Responsibilities:**
-- Store and retrieve event data from Firestore
-- Update event details in database
-- Delete events from database
-- Query events based on filters
-- Sync real-time event updates
-- Handle event data validation
-
-**Collaborators:**
-- Event
-- FirebaseManager
-- Organizer
-- Administrator
-
----
-
-## Class: ProfileRepository
-
-**Responsibilities:**
-- Store and retrieve profile data from Firestore
-- Update profile information in database
-- Delete profiles from database
-- Query profiles
-- Sync profile data across devices
-- Handle profile data validation
-
-**Collaborators:**
+- WaitlistUser
 - Profile
-- FirebaseManager
-- Entrant
-- Administrator
-
----
-
-## Class: WaitingListRepository
-
-**Responsibilities:**
-- Store and retrieve waiting list data from Firestore
-- Add/remove entrants from waiting lists
-- Update waiting list status in real-time
-- Query waiting list information
-- Handle concurrent access to waiting lists
-
-**Collaborators:**
 - WaitingList
-- FirebaseManager
-- Event
-- Entrant
 
 ---
 
-## Class: ImageRepository
-
+## Class: EventInvitation
 **Responsibilities:**
-- Upload images to Firebase Storage
-- Retrieve image URLs from Firebase Storage
-- Delete images from Firebase Storage
-- Handle image compression
-- Manage image metadata in Firestore
+- Model for binding an Event with a WaitlistUser status
+- Used in `NotificationFragment` to display invitations
 
 **Collaborators:**
-- Image
-- FirebaseManager
 - Event
-- Administrator
-
----
-
-## Class: NotificationRepository
-
-**Responsibilities:**
-- Store notification logs in Firestore
-- Retrieve notification history
-- Handle Firebase Cloud Messaging integration
-- Track notification delivery status
-- Query notification records
-
-**Collaborators:**
-- Notification
-- FirebaseManager
-- NotificationLog
-- Administrator
+- WaitlistUser
